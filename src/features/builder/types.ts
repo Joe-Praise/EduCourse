@@ -8,6 +8,8 @@ export type CourseLevel = 'all-levels' | 'beginner' | 'intermediate' | 'advanced
 export interface BuilderModule {
 	id: string;
 	title: string;
+	/** Index stored by the backend; absent until the module is saved. Quizzes are keyed by it. */
+	moduleIndex?: number;
 	lessons: BuilderLesson[];
 }
 

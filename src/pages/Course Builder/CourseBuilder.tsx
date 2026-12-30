@@ -102,7 +102,7 @@ const CourseBuilder: FC = () => {
 			case 'outcomes':
 				return <StepOutcomes draft={draft} update={update} />;
 			case 'curriculum':
-				return <StepCurriculum draft={draft} update={update} />;
+				return <StepCurriculum draft={draft} update={update} courseId={courseId} />;
 			case 'pricing':
 				return <StepPricing draft={draft} update={update} />;
 			case 'cover':

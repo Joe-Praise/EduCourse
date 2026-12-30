@@ -27,7 +27,7 @@ const DEFAULT_FLAGS: Record<FeatureFlag, boolean> = {
 	liveNotifications: true,
 	aiRecommendations: false, // gated until the agent service is configured
 	aiLearningPaths: false,
-	aiQuizzes: false,
+	aiQuizzes: true, // Quiz tab + Course Builder "Generate quiz"; needs the backend quiz/submit route
 	searchPage: true,
 	certificates: true,
 };
