@@ -81,7 +81,7 @@ export const getMyInstructorProfileAction =
       throwErrorHandler(error);
       const profile = Array.isArray(response.data) ? response.data[0] : response.data;
       dispatch({ type: types.GET_MY_INSTRUCTOR_PROFILE_SUCCESS, payload: profile });
-    } catch (err: any) {
+    } catch {
       dispatch({ type: types.GET_MY_INSTRUCTOR_PROFILE_FAIL });
     }
   };
