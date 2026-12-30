@@ -6,6 +6,10 @@ import { gsap, prefersReducedMotion } from '../../lib/motion';
  * Ring grows to 64px on hovering any element with data-cursor="grow".
  * Hidden on touch devices via media query. Replaces native cursor only
  * on fine-pointer devices.
+ *
+ * Currently never shown: both elements are `hidden`. To turn it on, add
+ * `[@media(hover:hover)_and_(pointer:fine)]:block` to each (the underscores
+ * matter: without the spaces the media query is invalid).
  */
 export const CinematicCursor = () => {
 	const dotRef = useRef<HTMLDivElement | null>(null);
@@ -66,7 +70,7 @@ export const CinematicCursor = () => {
 			<div
 				ref={ringRef}
 				aria-hidden
-				className='pointer-events-none fixed left-0 top-0 z-[70] hidden h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border [@media(hover:hover)and(pointer:fine)]:block'
+				className='pointer-events-none fixed left-0 top-0 z-[70] hidden h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border'
 				style={{
 					borderColor: 'rgba(245,239,227,0.35)',
 					mixBlendMode: 'difference',
@@ -75,7 +79,7 @@ export const CinematicCursor = () => {
 			<div
 				ref={dotRef}
 				aria-hidden
-				className='pointer-events-none fixed left-0 top-0 z-[71] hidden h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-clay-500 [@media(hover:hover)and(pointer:fine)]:block'
+				className='pointer-events-none fixed left-0 top-0 z-[71] hidden h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-clay-500'
 			/>
 		</>
 	);
