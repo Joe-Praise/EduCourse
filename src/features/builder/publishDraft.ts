@@ -187,7 +187,7 @@ export async function publishDraft(
 		const res = await createModuleApi({
 			courseId,
 			title: module.title.trim() || `Module ${i + 1}`,
-			moduleIndex: i,
+			moduleIndex: i + 1,
 			section: module.title.trim() || `Section ${i + 1}`,
 		});
 		if (res.error || !res.data?._id) {
@@ -307,20 +307,25 @@ export async function updateDraft(courseId: string, draft: CourseDraft): Promise
 			draftModuleBackendIds.add(module.id);
 			await updateModuleApi(module.id, {
 				title: module.title.trim() || `Module ${mi + 1}`,
-				moduleIndex: mi,
+				// 1-based, like the backend: quizzes are looked up by this index.
+				moduleIndex: mi + 1,
 			});
 		} else {
 			// New module — create it
 			const res = await createModuleApi({
 				courseId,
 				title: module.title.trim() || `Module ${mi + 1}`,
-				moduleIndex: mi,
+				moduleIndex: mi + 1,
 				section: module.title.trim() || `Section ${mi + 1}`,
 			});
 			if (res.error || !res.data?._id) {
 				throw new Error(res.error ?? `Could not create module "${module.title}"`);
 			}
 			backendModuleId = res.data._id;
+			// The backend numbers a new module last, whatever index is sent.
+			if (res.data.moduleIndex !== mi + 1) {
+				await updateModuleApi(backendModuleId, { moduleIndex: mi + 1 });
+			}
 		}
 
 		// 5. Sync lessons within this module

@@ -3,18 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import { SortableList } from '../SortableList';
 import { type CourseDraft, type BuilderModule, type BuilderLesson } from '../types';
 import { cn } from '../../../lib/cn';
+import { useFeatureFlag } from '../../../lib/featureFlags';
+import { GenerateQuizButton } from '../../quiz';
 
 interface StepCurriculumProps {
 	draft: CourseDraft;
 	update: <K extends keyof CourseDraft>(key: K, value: CourseDraft[K]) => void;
 	readOnly?: boolean;
+	/** Set when editing a saved course; enables quiz generation. */
+	courseId?: string;
 }
 
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const isBackendId = (id: string) => /^[0-9a-f]{24}$/i.test(id);
 
-export const StepCurriculum = ({ draft, update, readOnly = false }: StepCurriculumProps) => {
+export const StepCurriculum = ({ draft, update, readOnly = false, courseId }: StepCurriculumProps) => {
 	const navigate = useNavigate();
+	const quizzesEnabled = useFeatureFlag('aiQuizzes');
 	const setModules = (modules: BuilderModule[]) => update('modules', modules);
 
 	const addModule = () => {
@@ -256,7 +261,7 @@ export const StepCurriculum = ({ draft, update, readOnly = false }: StepCurricul
 							</div>
 						)}
 
-						<div className='px-4 py-2 border-t border-line-subtle'>
+						<div className='px-4 py-2 border-t border-line-subtle flex flex-wrap items-center justify-between gap-2'>
 							<button
 								type='button'
 								onClick={() => addLesson(module.id)}
@@ -265,6 +270,19 @@ export const StepCurriculum = ({ draft, update, readOnly = false }: StepCurricul
 								<Plus size={12} strokeWidth={2} />
 								Add lesson
 							</button>
+							{quizzesEnabled &&
+								courseId &&
+								(isBackendId(module.id) && module.moduleIndex && module.moduleIndex >= 1 ? (
+									<GenerateQuizButton
+										courseId={courseId}
+										moduleIndex={module.moduleIndex}
+										moduleTitle={module.title}
+									/>
+								) : (
+									<span className='font-body text-xs text-ink-tertiary'>
+										Save the course to generate a quiz
+									</span>
+								))}
 						</div>
 					</div>
 				)}

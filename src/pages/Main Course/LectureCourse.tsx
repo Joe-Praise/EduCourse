@@ -23,18 +23,23 @@ import {
 	NotesDrawer,
 	LearningStreakWidget,
 } from '../../features/lecture';
+import { QuizPanel } from '../../features/quiz';
+import { useFeatureFlag } from '../../lib/featureFlags';
 import { cn } from '../../lib/cn';
 
-type ViewKey = 'overview' | 'instructor' | 'reviews';
+type ViewKey = 'overview' | 'quiz' | 'instructor' | 'reviews';
 const VIEW_ITEMS: ReadonlyArray<TabItem<ViewKey>> = [
 	{ value: 'overview', label: 'Overview' },
+	{ value: 'quiz', label: 'Quiz' },
 	{ value: 'instructor', label: 'Instructor' },
 	{ value: 'reviews', label: 'Reviews' },
 ];
+const VIEW_ITEMS_WITHOUT_QUIZ = VIEW_ITEMS.filter((item) => item.value !== 'quiz');
 
 interface FlatLesson {
 	_id: string;
 	title: string;
+	moduleId: string;
 	moduleTitle: string;
 	duration?: string;
 	/** YouTube video id (or URL — VideoSection extracts the id). */
@@ -63,6 +68,7 @@ const LectureCourse: FC = () => {
 	}, [dispatch, courseIdString, userId]);
 
 	const { focused, toggle: toggleFocus } = useFocusMode();
+	const quizzesEnabled = useFeatureFlag('aiQuizzes');
 
 	const lessons: ReadonlyArray<FlatLesson> = useMemo(() => {
 		const modules = lectureCourse?.modules ?? [];
@@ -73,6 +79,7 @@ const LectureCourse: FC = () => {
 				flat.push({
 					_id: lesson._id,
 					title: lesson.title,
+					moduleId: m._id,
 					moduleTitle,
 					duration: lesson.duration,
 					url: (lesson as { url?: string }).url,
@@ -123,6 +130,14 @@ const LectureCourse: FC = () => {
 	let display;
 	if (activeView === 'overview') {
 		display = <OverView description={lectureCourse?.course?.description} />;
+	} else if (activeView === 'quiz') {
+		display = (
+			<QuizPanel
+				courseId={courseIdString}
+				modules={lectureCourse?.modules ?? []}
+				currentModuleId={currentLesson?.moduleId}
+			/>
+		);
 	} else if (activeView === 'instructor') {
 		display = <Instructor instructors={lectureCourse?.course?.instructors} />;
 	} else {
@@ -233,7 +248,7 @@ const LectureCourse: FC = () => {
 							<div className='min-h-[40vh] md:w-3/4 mx-auto'>
 								<Tabs
 									aria-label='Course details'
-									items={VIEW_ITEMS}
+									items={quizzesEnabled ? VIEW_ITEMS : VIEW_ITEMS_WITHOUT_QUIZ}
 									value={activeView}
 									onChange={setActiveView}
 								/>
