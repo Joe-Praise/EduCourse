@@ -12,7 +12,7 @@ The API lives in a separate repository: **[EduCourse-backend](https://github.com
 - **Instructors:** a dashboard, a course builder and a rich-text lesson builder.
 - **Everyone:** blog, FAQs, instructor pages and public profiles.
 - **Live notifications** over server-sent events.
-- **Feature flags** set through environment variables. The AI features are off by default because they need a separate agent service that is not part of this project.
+- **Feature flags** set through environment variables. AI quizzes are on by default; AI recommendations and learning paths are off. Generating AI content needs a separate agent service that is not part of this project.
 
 ## Running locally
 
