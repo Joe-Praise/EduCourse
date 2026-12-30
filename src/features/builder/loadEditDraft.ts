@@ -57,7 +57,12 @@ export async function loadEditDraft(courseId: string): Promise<CourseDraft | nul
 							: undefined,
 					duration: String(l.duration ?? ''),
 				}));
-			return { id: mid, title: String(mod.title ?? ''), lessons };
+			return {
+				id: mid,
+				title: String(mod.title ?? ''),
+				moduleIndex: mod.moduleIndex as number | undefined,
+				lessons,
+			};
 		});
 
 		const pricingType: 'free' | 'paid' =
