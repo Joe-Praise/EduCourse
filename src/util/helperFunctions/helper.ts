@@ -11,7 +11,7 @@ export const getLocalStorage = (key: string) => {
 		const jsonData = localStorage.getItem(key);
 		if (!jsonData) return null;
 		return JSON.parse(jsonData);
-	} catch (error) {
+	} catch {
 		return null;
 	}
 };
@@ -21,7 +21,7 @@ export const saveLocalStorage = (data: any, key: string) => {
 		const jsonData = JSON.stringify(data);
 		localStorage.setItem(key, jsonData);
 		return true;
-	} catch (error) {
+	} catch {
 		return false;
 	}
 };
@@ -30,7 +30,7 @@ export const removeLocalStorage = (key: string) => {
 	try {
 		localStorage.removeItem(key);
 		return;
-	} catch (error) {
+	} catch {
 		return false;
 	}
 };
@@ -40,7 +40,7 @@ export const getSessionStorage = (key: string) => {
 		const jsonData = sessionStorage.getItem(key);
 		if (!jsonData) return null;
 		return JSON.parse(jsonData);
-	} catch (error) {
+	} catch {
 		return null;
 	}
 };
@@ -50,7 +50,7 @@ export const saveSessionStorage = (key: string, data: any) => {
 		const jsonData = JSON.stringify(data);
 		sessionStorage.setItem(key, jsonData);
 		return true;
-	} catch (error) {
+	} catch {
 		return false;
 	}
 };
@@ -59,7 +59,7 @@ export const removeSessionStorage = (key: string) => {
 	try {
 		sessionStorage.removeItem(key);
 		return;
-	} catch (error) {
+	} catch {
 		return false;
 	}
 };
@@ -76,7 +76,7 @@ export const handleApiError = async (error: any) => {
 		const errorMessage =
 			error.response?.data?.message || 'An unexpected error occurred.';
 		return { error: errorMessage, data: [] };
-	} catch (err) {
+	} catch {
 		throw new Error('An unexpected error occurred.');
 	}
 };

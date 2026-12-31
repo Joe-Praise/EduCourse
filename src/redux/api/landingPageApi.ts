@@ -47,7 +47,7 @@ export const getLandingPageApi = async (): Promise<ApiResponse> => {
 					blogs: [],
 				},
 			};
-		} catch (err) {
+		} catch {
 			throw new Error('An unexpected error occurred.');
 		}
 	}

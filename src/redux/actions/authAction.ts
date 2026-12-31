@@ -183,7 +183,7 @@ export const logoutAction = (
       throw new Error("Somthing went wrong!");
     }
     return { type: types.LOGOUT };
-  } catch (error: any) {
+  } catch {
     return { type: types.LOGOUT, payload: types.ERROR_MESSAGE };
   }
 };
